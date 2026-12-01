@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>معجم المعاجم — موسوعة معاني الكلمات العربية</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-soft: #f3ede2;
+      --border: #e5dccb;
+      --text: #1c2420;
+      --text-muted: #5b6861;
+      --primary: #0f4c3a;
+      --primary-light: #176950;
+      --primary-soft: #e6f2ed;
+      --accent: #b8861e;
+      --accent-soft: #fbf4e2;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --shadow: 0 6px 24px rgba(15, 76, 58, 0.07);
+      --radius: 16px;
+      --nav-height: 70px;
+    }
+
+    body.dark {
+      --bg: #0f1613;
+      --surface: #17211d;
+      --surface-soft: #1e2b26;
+      --border: #2a3b34;
+      --text: #eef3f0;
+      --text-muted: #9eb0a7;
+      --primary: #2ca57d;
+      --primary-light: #38be91;
+      --primary-soft: rgba(44, 165, 125, 0.14);
+      --accent: #e0b24c;
+      --accent-soft: rgba(224, 178, 76, 0.14);
+      --danger: #f97066;
+      --danger-soft: rgba(249, 112, 102, 0.14);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Geeza Pro", "Tahoma", "Segoe UI", "Arial", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-height) + 24px);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 76, 58, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Search Card */
+    .hero-card {
+      background: linear-gradient(145deg, var(--primary), #0b3a2c);
+      color: #fff;
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.dark .hero-card {
+      background: linear-gradient(145deg, #164838, #0f2c23);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero-desc {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    body.dark .search-box {
+      background: #101916;
+      border: 1px solid var(--border);
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 10px 12px;
+      font-size: 1.05rem;
+      font-family: inherit;
+      color: #1c2420;
+      min-width: 0;
+    }
+
+    body.dark .search-input {
+      color: #eef3f0;
+    }
+
+    .search-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .search-btn:hover {
+      opacity: 0.92;
+    }
+
+    .search-btn:active {
+      transform: scale(0.97);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .chip:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Stats strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Result Area */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .word-heading {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .word-main {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .root-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(184, 134, 30, 0.3);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .counter-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .count-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-outline.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .morph-box {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .morph-item strong {
+      color: var(--primary);
+    }
+
+    .origin-box {
+      background: var(--accent-soft);
+      border-right: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+    }
+
+    .origin-title {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+    }
+
+    /* Filter Pills */
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+
+    .filter-pill {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.83rem;
+      font-family: inherit;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Meaning Items */
+    .meanings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .meaning-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--surface);
+      transition: border-color 0.15s ease;
+    }
+
+    .meaning-item:hover {
+      border-color: var(--primary);
+    }
+
+    .meaning-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meaning-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meaning-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dict-tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .type-tag {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+    }
+
+    .meaning-text {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .meaning-example {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    /* Dictionaries Directory */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .dict-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dict-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .dict-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .era-badge {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .dict-author {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .dict-detail {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Roots & Patterns */
+    .roots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .root-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .root-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .root-letters {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .root-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .patterns-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pattern-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .pattern-word {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .pattern-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Favorites & Import */
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      margin-bottom: 10px;
+    }
+
+    .list-row-main {
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(180, 35, 24, 0.25);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      z-index: 50;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 8px;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-item {
+      flex: 1;
+      max-width: 140px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1c2420;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .stat-num { font-size: 1.05rem; }
+      .stat-label { font-size: 0.7rem; }
+      .word-main { font-size: 1.45rem; }
+    }
+    .meaning-text { white-space: pre-line; overflow-wrap: anywhere; }
+    .long-meaning summary { cursor: pointer; list-style: none; }
+    .long-meaning summary::-webkit-details-marker { display: none; }
+    .long-meaning .preview { display: block; white-space: pre-line; line-height: 1.9; }
+    .long-meaning .more, .long-meaning .less { display: inline-block; margin-top: 6px; font-weight: 700; color: var(--primary); }
+    .long-meaning .less, .long-meaning[open] .preview, .long-meaning[open] .more { display: none; }
+    .long-meaning[open] .less { display: inline-block; }
+  </style>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#124d3b" />
+  <link rel="icon" href="icon-192.png" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M8 7h8"/><path d="M8 11h6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">معجم المعاجم</div>
+          <div class="brand-sub">المحلل الصرفي وموسوعة المعاني العربية</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" title="تبديل المظهر" aria-label="تبديل المظهر">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: SEARCH -->
+    <section id="view-search" class="view active">
+      <div class="hero-card">
+        <div class="hero-badge">تحليل صرفي فوري + عداد المعاني</div>
+        <h1 class="hero-title">اكتشف جذر الكلمة وعدد معانيها</h1>
+        <p class="hero-desc">اكتب أي كلمة عربية (مشكولة أو مجردة أو مشتقة) ليحللها التطبيق ويستخرج جذرها ويعرض معانيها عبر أشهر المعاجم.</p>
+        <form id="searchForm" class="search-box">
+          <input id="searchInput" class="search-input" type="text" placeholder="اكتب كلمة... مثل: يستغفرون، عين، مكتبة، علم" autocomplete="off" />
+          <button type="submit" class="search-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            ابحث
+          </button>
+        </form>
+        <div class="quick-chips" id="quickChips"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="statRoots">0</div>
+          <div class="stat-label">جذر ولغويات مدمجة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statMeanings">0</div>
+          <div class="stat-label">معنى موثق</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statDicts">5</div>
+          <div class="stat-label">معاجم</div>
+        </div>
+      </div>
+
+
+
+      <div id="resultContainer"></div>
+    </section>
+
+    <!-- VIEW 2: DICTIONARIES -->
+    <section id="view-dicts" class="view">
+      <div class="section-head">
+        <h2 class="section-title">دليل المعاجم العربية الكبرى</h2>
+        <div class="filter-scroll" style="margin-bottom:0;">
+          <button class="filter-pill active" data-era="all">الكل (10)</button>
+          <button class="filter-pill" data-era="تراثي">التراثية</button>
+          <button class="filter-pill" data-era="حديث">المعاصرة</button>
+        </div>
+      </div>
+      <div class="dict-grid" id="dictGrid"></div>
+    </section>
+
+    <!-- VIEW 3: ROOTS & MORPHOLOGY -->
+    <section id="view-roots" class="view">
+      <div class="section-head">
+        <h2 class="section-title">مستكشف الجذور والأوزان</h2>
+      </div>
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:8px;">مولّد الميزان الصرفي التفاعلي</div>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:10px;">أدخل جذراً ثلاثياً (3 حروف مثل: ك ت ب أو علم) لتوليد أشهر أوزانه واشتقاقاته:</p>
+        <div class="search-box" style="border:1px solid var(--border);box-shadow:none;">
+          <input id="rootGenInput" class="search-input" type="text" maxlength="6" placeholder="مثال: كتب" value="علم" />
+          <button id="rootGenBtn" type="button" class="search-btn">ولّد الأوزان</button>
+        </div>
+        <div class="patterns-grid" id="patternsGrid"></div>
+      </div>
+
+      <div class="section-head" style="margin-top:16px;">
+        <h3 class="section-title" style="font-size:1.08rem;">جميع الجذور المتوفرة في القاموس</h3>
+      </div>
+      <div class="roots-grid" id="rootsGrid"></div>
+    </section>
+
+    <!-- VIEW 4: FAVORITES & EXPAND -->
+    <section id="view-favs" class="view">
+      <div class="section-head">
+        <h2 class="section-title">المفضلة والسجل</h2>
+        <button id="clearHistoryBtn" class="btn-danger" type="button">مسح السجل</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:10px;">الكلمات المحفوظة في المفضلة</div>
+        <div id="favList"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:10px;">سجل البحث الأخير</div>
+        <div id="historyList"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:6px;">توسيع القاموس بملفات JSON إضافية</div>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">يمكنك استيراد ملف JSON يحتوي على مواد إضافية لدمجها فوراً في بحث التطبيق المحلي.</p>
+        <input id="jsonImportInput" type="file" accept=".json,application/json" style="display:none;" />
+        <button id="jsonImportBtn" type="button" class="btn-outline">استيراد ملف معجم (JSON)</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-item active" data-view="view-search" type="button">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+      <span>البحث</span>
+    </button>
+    <button class="nav-item" data-view="view-dicts" type="button">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+      </svg>
+      <span>المعاجم</span>
+    </button>
+    <button class="nav-item" data-view="view-roots" type="button">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/>
+        <rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>
+      </svg>
+      <span>الجذور</span>
+    </button>
+    <button class="nav-item" data-view="view-favs" type="button">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+      </svg>
+      <span>المفضلة</span>
+    </button>
+  </nav>
+
+  <!-- In-page Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">تأكيد مسح السجل</div>
+      <p style="font-size:0.9rem;color:var(--text-muted);">هل تريد مسح سجل البحث الأخير بالكامل؟ ستبقى كلماتك المحفوظة في المفضلة كما هي.</p>
+      <div class="modal-actions">
+        <button id="cancelClearBtn" type="button" class="btn-outline">إلغاء</button>
+        <button id="confirmClearBtn" type="button" class="btn-danger">نعم، امسح السجل</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // 1. Verified Major Arabic Dictionaries Directory
+    const DICTIONARIES = [
+      {
+        name: "معجم العين",
+        author: "الخليل بن أحمد الفراهيدي (100–170 هـ)",
+        era: "تراثي",
+        school: "مدرسة مخارج الحروف (التقليبات)",
+        note: "أول معجم منسق في اللغة العربية؛ رتّب الكلمات صوتياً بدءاً من حرف العين في أقصى الحلق، وأتمّه الليث بن المظفر."
+      },
+      {
+        name: "تهذيب اللغة",
+        author: "أبو منصور الأزهري (ت 370 هـ)",
+        era: "تراثي",
+        school: "مدرسة مخارج الحروف",
+        note: "اعتمد فيه الأزهري على السماع المباشر من العرب الفصحاء وتنقية اللغة من التصحيف، وهو من أهم مصادر لسان العرب."
+      },
+      {
+        name: "تاج اللغة وصحاح العربية (الصحاح)",
+        author: "إسماعيل بن حماد الجوهري (ت نحو 393 هـ)",
+        era: "تراثي",
+        school: "مدرسة القافية (أواخر الكلمات)",
+        note: "ابتكر الترتيب بحسب الحرف الأخير (الباب) ثم الأول (الفصل)؛ واقتصر فيه على ما صح عنده من الألفاظ."
+      },
+      {
+        name: "مقاييس اللغة",
+        author: "أحمد بن فارس (ت 395 هـ)",
+        era: "تراثي",
+        school: "الترتيب الألفبائي",
+        note: "يمتاز بردّ كل مادة لغوية إلى أصل معنوي جامع واحد أو أصلين تدور حولهما جميع اشتقاقات الكلمة."
+      },
+      {
+        name: "أساس البلاغة",
+        author: "جار الله الزمخشري (ت 538 هـ)",
+        era: "تراثي",
+        school: "الترتيب الألفبائي",
+        note: "أول معجم يفرّق بوضوح بين المعنى الحقيقي للكلمة والمعنى المجازي، مع شواهد أدبية رفيعة."
+      },
+      {
+        name: "مختار الصحاح",
+        author: "زين الدين محمد بن أبي بكر الرازي (ت 666 هـ)",
+        era: "تراثي",
+        school: "الترتيب الألفبائي المختصر",
+        note: "اختصار عملي متقن لمعجم الصحاح يسهّل على طلبة العلم الوصول إلى المعاني دون إطالة."
+      },
+      {
+        name: "لسان العرب",
+        author: "ابن منظور الأنصاري (630–711 هـ)",
+        era: "تراثي",
+        school: "مدرسة القافية (أواخر الكلمات)",
+        note: "أوسع المعاجم التراثية المتداولة (~80 ألف مادة)؛ جمع فيه ابن منظور أمهات كتب اللغة الخمسة مع الشواهد."
+      },
+      {
+        name: "القاموس المحيط",
+        author: "مجد الدين الفيروزآبادي (ت 817 هـ)",
+        era: "تراثي",
+        school: "مدرسة القافية (أواخر الكلمات)",
+        note: "معجم مضغوط وغزير المادة يمتاز بدقة ضبط الحركات والرموز المختصرة للجمع والمعروف."
+      },
+      {
+        name: "تاج العروس من جواهر القاموس",
+        author: "مرتضى الزبيدي (ت 1205 هـ)",
+        era: "تراثي",
+        school: "مدرسة القافية (شرح القاموس المحيط)",
+        note: "أضخم موسوعة معجمية تراثية في 40 مجلداً؛ شرح فيها الزبيدي القاموس المحيط واستدرك عليه مواد كثيرة."
+      },
+      {
+        name: "المعجم الوسيط",
+        author: "مجمع اللغة العربية بالقاهرة",
+        era: "حديث",
+        school: "الترتيب الألفبائي الحديث",
+        note: "معجم عصري معتمد يجمع بين الفصيح التراثي والمصطلحات العلمية والألفاظ الحضارية الحديثة."
+      }
+    ];
+
+    // 2. Built-in Rich Lexical Database (Roots -> Origin + Meanings across Dictionaries)
+    const LEXICON = {
+      "عين": {
+        root: "ع ي ن",
+        origin: "يرجع الجذر (ع ي ن) في مقاييس اللغة إلى أصلٍ يدور حول الإبصار والينبوع والشيء الماثل الحاضر.",
+        aliases: ["عين", "اعين", "عيون", "معين", "تعيين", "معاينة", "عيان", "أعيان"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "حاسة البصر والعضو الذي يُبصر به الإنسان والحيوان.", example: "قرّت عينه برؤية أهله." },
+          { dict: "لسان العرب", type: "حقيقي", text: "ينبوع الماء الذي ينبع من الأرض ويجري.", example: "قال تعالى: ﴿عَيْنًا يَشْرَبُ بِهَا عِبَادُ اللَّهِ﴾." },
+          { dict: "القاموس المحيط", type: "اصطلاحي", text: "الجاسوس والربيئة الذي يرقب القوم وينقل أخبارهم.", example: "بعث القائد عيوناً تستطلع الطريق." },
+          { dict: "تاج العروس", type: "اصطلاحي", text: "السيد والشريف في قومه؛ والجمع أعيان.", example: "حضر أعيان المدينة الاجتماع." },
+          { dict: "أساس البلاغة", type: "مجازي", text: "ذات الشيء ونفسه وحقيقته.", example: "هذا هو الأمر بعينه." },
+          { dict: "مختار الصحاح", type: "اصطلاحي", text: "النقد الحاضر من الذهب والفضة خلاف الدَّين.", example: "دفع الثمن عيناً لا دَيناً." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "ما يُصاب به الإنسان من الحسد ونظر الحاسد.", example: "عافاه الله من العين." },
+          { dict: "لسان العرب", type: "حقيقي", text: "المطر الدائم أياماً لا يقلع.", example: "أصابت الأرضَ عينٌ غزيرة." },
+          { dict: "القاموس المحيط", type: "اصطلاحي", text: "حرف من حروف الهجاء العربية، وأول كتاب العين.", example: "قرأ كتاب العين للفراهيدي." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "ثقب الإبرة أو فتحة الشبكة والميزان.", example: "أدخل الخيط في عين الإبرة." }
+        ]
+      },
+      "علم": {
+        root: "ع ل م",
+        origin: "يرجع الجذر (ع ل م) إلى أصلٍ واحد صحيح يدل على أثرٍ بالشيء يُتميز به عن غيره، ومنه العلامة والمعرفة.",
+        aliases: ["علم", "علوم", "عالم", "علماء", "معلم", "تعليم", "تعلم", "معلوم", "معلومات", "علامة", "أعلام", "استعلام"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "الأثر والعلامة الظاهرة التي يُستدل بها على الشيء.", example: "وضعت علماً على الطريق." },
+          { dict: "لسان العرب", type: "حقيقي", text: "نقيض الجهل، وهو إدراك الشيء على ما هو عليه إدراكاً جازماً.", example: "طلب العلم فريضة." },
+          { dict: "القاموس المحيط", type: "حقيقي", text: "الجبل الطويل المرتفع؛ والجمع أعلام.", example: "قال تعالى: ﴿وَلَهُ الْجَوَارِ الْمُنشَآتُ فِي الْبَحْرِ كَالْأَعْلَامِ﴾." },
+          { dict: "مختار الصحاح", type: "اصطلاحي", text: "الراية واللواء الذي يجتمع حوله الجيش أو الدولة.", example: "رفع الجنود العلم عالياً." },
+          { dict: "أساس البلاغة", type: "مجازي", text: "العالِم المشهور والمرجع بين الناس.", example: "فلانٌ عَلَمٌ في الفقه والأدب." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "مجموع مسائل وأصول كلية تجمعها جهة واحدة كعلم الفيزياء والطب.", example: "تخصص في علم اللسانيات." },
+          { dict: "تاج العروس", type: "حقيقي", text: "الطراز والخط المرسوم في حاشية الثوب.", example: "ثوبٌ مُعلَمٌ بالذهب." }
+        ]
+      },
+      "كتب": {
+        root: "ك ت ب",
+        origin: "يرجع الجذر (ك ت ب) إلى معنى الجمع والشدّ والتأليف، ومنه ضمّ الحروف بعضها إلى بعض.",
+        aliases: ["كتب", "كتاب", "كتب", "مكتبة", "مكتب", "كاتب", "مكتوب", "كتابة", "كتيبة", "استكتب"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "جمع الشيء إلى الشيء وشده، ومنه خط الحروف المتصلة.", example: "كتب الرسالة بخط جميل." },
+          { dict: "لسان العرب", type: "حقيقي", text: "الفرض والحكم والإيجاب.", example: "قال تعالى: ﴿كُتِبَ عَلَيْكُمُ الصِّيَامُ﴾." },
+          { dict: "القاموس المحيط", type: "حقيقي", text: "الصحف المجموعة المخطوطة أو المطبوعة (الكتاب).", example: "قرأ كتاباً نافعاً." },
+          { dict: "مختار الصحاح", type: "اصطلاحي", text: "الكتيبة: الجماعة المجتمعة من الخيل والجيش.", example: "تقدمت الكتيبة في الميدان." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "المكتب والمكتبة: موضع العمل أو حفظ الكتب ومطالعتها.", example: "قضى ساعات في المكتبة." },
+          { dict: "أساس البلاغة", type: "مجازي", text: "القضاء والقدر الذي خطّه الله.", example: "رضي بما كتب الله له." }
+        ]
+      },
+      "ضرب": {
+        root: "ض ر ب",
+        origin: "يدل الجذر (ض ر ب) على إيقاع شيء على شيء، ويتفرع عنه السفر والوصف والمزج.",
+        aliases: ["ضرب", "ضارب", "مضرب", "اضطراب", "إضراب", "ضرائب", "ضريبة", "مضروب"],
+        meanings: [
+          { dict: "لسان العرب", type: "حقيقي", text: "إيقاع شيء على شيء بشدة.", example: "ضرب المطرُ الأرضَ." },
+          { dict: "مختار الصحاح", type: "مجازي", text: "السفر والسير في الأرض طلباً للرزق أو العلم.", example: "قال تعالى: ﴿وَآخَرُونَ يَضْرِبُونَ فِي الْأَرْضِ﴾." },
+          { dict: "مقاييس اللغة", type: "اصطلاحي", text: "البيان والتمثيل والتشبيه (ضرب المثل).", example: "ضرب الحكيمُ مثلاً بليغاً." },
+          { dict: "القاموس المحيط", type: "اصطلاحي", text: "النوع والصنف والشبيه.", example: "هذا ضربٌ من الإبداع." },
+          { dict: "تاج العروس", type: "حقيقي", text: "صبّ الشيء وخفقه وخلطه كضرب البيض أو اللبن.", example: "ضرب السائلَ حتى امتزج." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "عملية حسابية لتكرار عدد بعدد آخر.", example: "ضرب ثلاثة في أربعة." },
+          { dict: "أساس البلاغة", type: "مجازي", text: "الإعراض والترك (أضرب عنه).", example: "أضرب عن الكلام الفارغ." }
+        ]
+      },
+      "نور": {
+        root: "ن و ر",
+        origin: "أصل الجذر (ن و ر) يدل على الإضاءة والتوضيح والزهر الأبيض المشرق.",
+        aliases: ["نور", "أنوار", "منير", "منارة", "تنوير", "استنارة", "نوار"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "الضياء الذي يزيل الظلمة ويكشف الأشياء.", example: "أشرق نور الشمس." },
+          { dict: "لسان العرب", type: "مجازي", text: "الهداية والبيان والإيمان والعلم.", example: "قال تعالى: ﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ﴾." },
+          { dict: "القاموس المحيط", type: "حقيقي", text: "النَّوْر: الزهر الأبيض أو ما تفتّح من زهر الشجر.", example: "تفتح النَّور في البستان." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "المنارة: المئذنة أو البرج المرتفع لهداية السفن.", example: "أرشدت المنارة السفن ليلاً." }
+        ]
+      },
+      "قلب": {
+        root: "ق ل ب",
+        origin: "يدل الجذر (ق ل ب) على ردّ الشيء من جهة إلى جهة وتحويله عن وجهه.",
+        aliases: ["قلب", "قلوب", "انقلاب", "تقلب", "مقلوب", "قالب", "استقلاب"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "تحويل الشيء وصرفه عن وجهه.", example: "قلب الصفحة لقراءة التالي." },
+          { dict: "لسان العرب", type: "حقيقي", text: "العضو الصنوبري المودع في الصدر يضخ الدم، وموضع المشاعر والعقل في الاستعمال العربي.", example: "اطمأن قلبه للخبر." },
+          { dict: "مختار الصحاح", type: "مجازي", text: "خالص الشيء ولُبّه ووسطه.", example: "أصاب قلب الحقيقة." },
+          { dict: "القاموس المحيط", type: "حقيقي", text: "القُلْب: السوار من الفضة غير الملتوي.", example: "لبست قُلباً من فضة." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "القالب: ما يُفرغ فيه المعدن أو العجين ليأخذ شكله.", example: "صبّ الحديد في القالب." }
+        ]
+      },
+      "سبح": {
+        root: "س ب ح",
+        origin: "يدل الجذر (س ب ح) على العوم والجري والامتداد والتنزيه.",
+        aliases: ["سبح", "سبحان", "تسبيح", "سباحة", "مسبح", "سائح", "مسبحة"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "العوم في الماء والانتقال السريع في الهواء أو الفضاء.", example: "قال تعالى: ﴿وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ﴾." },
+          { dict: "لسان العرب", type: "اصطلاحي", text: "التنزيه والتقديس لله تعالى عن كل نقص.", example: "سبحان الله وبحمده." },
+          { dict: "القاموس المحيط", type: "حقيقي", text: "السَّبْح: الفراغ والانشغال بالسعي في المعاش.", example: "قال تعالى: ﴿إِنَّ لَكَ فِي النَّهَارِ سَبْحًا طَوِيلًا﴾." },
+          { dict: "المعجم الوسيط", type: "حقيقي", text: "المسبحة: خرزات منظومة يُعدّ بها الذكر.", example: "سبّح بالمسبحة." }
+        ]
+      },
+      "قرأ": {
+        root: "ق ر أ",
+        origin: "أصل الجذر (ق ر أ) هو الجمع والضم والاجتماع.",
+        aliases: ["قرأ", "قراءة", "قرآن", "قارئ", "مقروء", "اقرأ", "قراءات"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "الجمع والضم؛ يُقال قرأتُ الماءَ في الحوض أي جمعتُه.", example: "ضم الحروف بعضها إلى بعض." },
+          { dict: "لسان العرب", type: "حقيقي", text: "التلاوة والنطق بالكلام المكتوب أو المحفوظ.", example: "قرأ الطالب الدرس بصوت واضح." },
+          { dict: "القاموس المحيط", type: "اصطلاحي", text: "القرآن: كلام الله المنزل المعجز المتعبد بتلاوته.", example: "رتّل القرآن ترتيلاً." },
+          { dict: "المعجم الوسيط", type: "مجازي", text: "التأمل والفهم والاستنتاج من العلامات.", example: "قرأ الفرحة في عينيه." }
+        ]
+      },
+      "عدل": {
+        root: "ع د ل",
+        origin: "للجذر (ع د ل) أصلان: الاستواء والإنصاف، والاعوجاج والانحراف (من الأضداد).",
+        aliases: ["عدل", "عدالة", "عادل", "تعديل", "معدل", "اعتدال", "معادلة", "أعدال"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "الاستواء والإنصاف والحكم بالحق.", example: "حكم القاضي بالعدل." },
+          { dict: "لسان العرب", type: "حقيقي", text: "المِثْل والنظير، والفدية.", example: "لا يُقبل منها عدلٌ ولا فدية." },
+          { dict: "القاموس المحيط", type: "حقيقي", text: "الحمل المساوي للحمل الآخر على ظهر الدابة.", example: "حمل عدلين متساويين." },
+          { dict: "تاج العروس", type: "حقيقي", text: "العدول: الميل والانحراف عن الشيء.", example: "عدل عن قراره السابق." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "المعادلة: مساواة بين عبارتين جبريتين أو كيميائيتين.", example: "حلّ المعادلة الرياضية." }
+        ]
+      },
+      "حكم": {
+        root: "ح ك م",
+        origin: "يدل الجذر (ح ك م) على المنع والإصلاح ومنع الفساد، ومنه حكمة اللجام للدابة.",
+        aliases: ["حكم", "حكمة", "حكيم", "حكومة", "محكمة", "تحكيم", "أحكام", "حكمي"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "المنع للإصلاح، ومنه حَكَمة اللجام التي تمنع الفرس من الطيش.", example: "أحكم بناء الجدار." },
+          { dict: "لسان العرب", type: "اصطلاحي", text: "القضاء والفصل بين الخصوم.", example: "حكم القاضي في القضية." },
+          { dict: "مختار الصحاح", type: "اصطلاحي", text: "الحكمة: وضع الشيء في موضعه الصحيح، والعلم النافع مع العمل.", example: "الحكمة ضالة المؤمن." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "السلطة التنفيذية والإدارية في الدولة (الحكومة).", example: "أصدرت الحكومة قراراً جديداً." }
+        ]
+      },
+      "سلم": {
+        root: "س ل م",
+        origin: "يدل الجذر (س ل م) على الصحة والعافية والنجاة من الآفات والبراءة من العيوب.",
+        aliases: ["سلم", "سلام", "إسلام", "مسلم", "سليم", "سلامة", "تسليم", "سلمى", "استسلام"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "البراءة من العيوب والنجاة من الآفات.", example: "سلم المسافر من الخطر." },
+          { dict: "لسان العرب", type: "اصطلاحي", text: "التحية والأمان والصلح وعدم الحرب.", example: "أفشوا السلام بينكم." },
+          { dict: "القاموس المحيط", type: "حقيقي", text: "السُّلَّم: المرقاة التي يُصعد عليها إلى الأعلى.", example: "صعد السلم بهدوء." },
+          { dict: "مختار الصحاح", type: "اصطلاحي", text: "الإسلام: الانقياد والطاعة والخضوع لله تعالى.", example: "أسلم وجهه لله." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "بيع السَّلَم: بيع آجل بعاجل يدفع فيه الثمن مقدماً.", example: "تعاقدوا بعقد السَّلَم." }
+        ]
+      },
+      "رزق": {
+        root: "ر ز ق",
+        origin: "يدل الجذر (ر ز ق) على العطاء الجاري والانتفاع.",
+        aliases: ["رزق", "أرزاق", "رازق", "مرزوق", "ارتزاق", "يرزق"],
+        meanings: [
+          { dict: "لسان العرب", type: "حقيقي", text: "كل ما يُنتفع به من طعام أو مال أو علم أو صحة.", example: "بارك الله في رزقك." },
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "العطاء الدائم الذي لا ينقطع.", example: "الرزق من الله." },
+          { dict: "القاموس المحيط", type: "اصطلاحي", text: "المطر، لأنه سبب النبات والعيش.", example: "نزل الرزق من السماء." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "الجراية والراتب المخصص للجند أو الموظف.", example: "صرف أرزاق الجند." }
+        ]
+      },
+      "هدى": {
+        root: "ه د ي",
+        origin: "للجذر (ه د ي) أصلان: التقدم والإرشاد، واللطف والإتحاف (الهدية).",
+        aliases: ["هدى", "هداية", "هادي", "مهتدي", "هدية", "هدايا", "اهتداء", "هدي"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "الدلالة بلطف إلى ما يوصل إلى المطلوب.", example: "هداه إلى الطريق الصحيح." },
+          { dict: "لسان العرب", type: "اصطلاحي", text: "البيان والإرشاد إلى الحق والرشد.", example: "قال تعالى: ﴿اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ﴾." },
+          { dict: "مختار الصحاح", type: "حقيقي", text: "ما يُبعث به إكراماً ومودة (الهدية).", example: "قدّم لصديقه هدية ثمينة." },
+          { dict: "القاموس المحيط", type: "اصطلاحي", text: "الهَدْي: ما يُهدى إلى الحرم من الأنعام.", example: "ساق الحاج الهَدْي." }
+        ]
+      },
+      "جمع": {
+        root: "ج م ع",
+        origin: "يدل الجذر (ج م ع) على تضامّ الشيء وتألفه بعد تفرّق.",
+        aliases: ["جمع", "جماعة", "جامع", "جامعة", "مجمع", "مجتمع", "اجتماع", "مجموع", "جميع"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "تأليف المتفرق وضم بعضه إلى بعض.", example: "جمع الكتب في خزانة." },
+          { dict: "لسان العرب", type: "اصطلاحي", text: "صيغة تدل على ثلاثة فأكثر في النحو العربي.", example: "الجمع المذكر السالم." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "الجامعة: مؤسسة علمية عليا تضم كليات متخصصة.", example: "تخرّج في الجامعة." },
+          { dict: "القاموس المحيط", type: "حقيقي", text: "الجُمْع: الكف المقبوضة الأصابع.", example: "ضربه بجُمْع يده." }
+        ]
+      },
+      "فتح": {
+        root: "ف ت ح",
+        origin: "يدل الجذر (ف ت ح) على خلاف الإغلاق، وعلى النصر والحكم والابتداء.",
+        aliases: ["فتح", "فاتح", "مفتاح", "مفتوح", "انفتاح", "افتتاح", "فتوحات", "فاتحة"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "إزالة الإغلاق عن الباب أو الوعاء ونحوه.", example: "فتح النافذة لدخول الهواء." },
+          { dict: "لسان العرب", type: "مجازي", text: "النصر والغلبة والظفر بالبلاد.", example: "قال تعالى: ﴿إِنَّا فَتَحْنَا لَكَ فَتْحًا مُّبِينًا﴾." },
+          { dict: "مختار الصحاح", type: "اصطلاحي", text: "الحكم والفصل بين المتخاصمين.", example: "قال تعالى: ﴿رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ﴾." },
+          { dict: "القاموس المحيط", type: "حقيقي", text: "الماء الجاري وأول المطر.", example: "أرضٌ ذات فتحٍ وخصب." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "البدء والشروع في المشروع أو الكتاب (افتتاح).", example: "حضر حفل افتتاح المعرض." }
+        ]
+      },
+      "خلق": {
+        root: "خ ل ق",
+        origin: "يدل الجذر (خ ل ق) على تقدير الشيء وصنعه بإتقان، وعلى الملاسة والقدم.",
+        aliases: ["خلق", "خالق", "مخلوق", "أخلاق", "خليقة", "خلقة"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "التقدير والإبداع على غير مثال سابق.", example: "قال تعالى: ﴿خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ﴾." },
+          { dict: "لسان العرب", type: "اصطلاحي", text: "الخُلُق: السجية والطبع والمروءة والدين.", example: "حُسن الخُلُق زينة المرء." },
+          { dict: "القاموس المحيط", type: "حقيقي", text: "خَلَقَ الثوبُ: بَلِيَ ورثّ من كثرة الاستعمال.", example: "ثوبٌ خَلَقٌ قديم." },
+          { dict: "أساس البلاغة", type: "مجازي", text: "حقيق وجدير بالشيء (خليق به).", example: "أنت خليق بهذا الفضل." }
+        ]
+      },
+      "صبر": {
+        root: "ص ب ر",
+        origin: "يدل الجذر (ص ب ر) على الحبس والشدة والعلوّ، ومنه الصبر حبس النفس على المشقة.",
+        aliases: ["صبر", "صابر", "صبور", "اصطبار", "مصبور", "صبار"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "حبس النفس عن الجزع والشكوى عند الشدائد.", example: "الصبر مفتاح الفرج." },
+          { dict: "لسان العرب", type: "حقيقي", text: "الصَّبِر: عصارة نبات شديد المرارة يتداوى به.", example: "أمرّ من الصَّبِر." },
+          { dict: "القاموس المحيط", type: "حقيقي", text: "السحاب الأبيض المتراكم.", example: "تجمعت صُبُرُ السحاب." },
+          { dict: "المعجم الوسيط", type: "حقيقي", text: "نبات الصبار الشوكي الذي يحتمل العطش.", example: "ينمو الصبار في الصحراء." }
+        ]
+      },
+      "رحم": {
+        root: "ر ح م",
+        origin: "يدل الجذر (ر ح م) على الرقة والعطف والرأفة والقرابة.",
+        aliases: ["رحم", "رحمة", "رحيم", "رحمن", "أرحام", "مرحم", "ترحم", "استرحام"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "الرقة والعطف وإيصال الإحسان للغير.", example: "الراحمون يرحمهم الرحمن." },
+          { dict: "لسان العرب", type: "حقيقي", text: "الرَّحِم: منبت الولد في بطن الأم، ومنه القرابة.", example: "أوصى الله بصلة الرحم." },
+          { dict: "مختار الصحاح", type: "اصطلاحي", text: "المرحوم: المغفور له، والرحمن والرحيم من أسماء الله الحسنى.", example: "وسعت رحمته كل شيء." }
+        ]
+      },
+      "ذكر": {
+        root: "ذ ك ر",
+        origin: "يدل الجذر (ذ ك ر) على حفظ الشيء في القلب واستحضاره باللسان، وعلى الشرف والصيت.",
+        aliases: ["ذكر", "ذكرى", "ذاكرة", "مذكرة", "تذكرة", "مذكور", "تذكير", "اذكار"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "حفظ الشيء واستحضاره في الذهن بعد نسيانه أو غيابه.", example: "ذكر اسم صديقه." },
+          { dict: "لسان العرب", type: "حقيقي", text: "خلاف الأنثى في المخلوقات.", example: "الذكر والأنثى." },
+          { dict: "أساس البلاغة", type: "مجازي", text: "الصيت الحسن والشرف والثناء.", example: "قال تعالى: ﴿وَرَفَعْنَا لَكَ ذِكْرَكَ﴾." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "الذاكرة: القوة الذهنية الحافظة للمعلومات.", example: "قوى ذاكرته بالحفظ." }
+        ]
+      },
+      "فهم": {
+        root: "ف ه م",
+        origin: "يدل الجذر (ف ه م) على علم الشيء وإدراك معناه بالقلب والعقل.",
+        aliases: ["فهم", "فاهم", "مفهوم", "تفاهم", "استفهام", "فهامة", "مفاهيم"],
+        meanings: [
+          { dict: "لسان العرب", type: "حقيقي", text: "معرفتك الشيء بالقلب وحسن تصور المعنى.", example: "فهم المسألة من أول شرح." },
+          { dict: "مختار الصحاح", type: "حقيقي", text: "السرعة في استيعاب المراد من الكلام.", example: "تلميذٌ سريع الفهم." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "الاستفهام: طلب الفهم والسؤال؛ والمفهوم: الفكرة المجردة.", example: "وضح مفهوم العدالة." }
+        ]
+      },
+      "بحر": {
+        root: "ب ح ر",
+        origin: "يدل الجذر (ب ح ر) على الاتساع والانبساط والعمق.",
+        aliases: ["بحر", "بحار", "بحور", "بحيرة", "إبحار", "بحار", "بحري"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "الماء الكثير المالح الواسع المستقر في الأرض.", example: "أبحرت السفينة في البحر." },
+          { dict: "لسان العرب", type: "مجازي", text: "الرجل الواسع الكرم أو الغزير العلم.", example: "هذا العالم بحرٌ لا ينضب." },
+          { dict: "القاموس المحيط", type: "اصطلاحي", text: "أوزان الشعر العربي الستة عشر (بحور الشعر).", example: "نظّم القصيدة على البحر الكامل." },
+          { dict: "مختار الصحاح", type: "حقيقي", text: "الفرس الواسع الجري.", example: "فرسٌ بحرٌ سريع العدو." }
+        ]
+      },
+      "قول": {
+        root: "ق و ل",
+        origin: "يدل الجذر (ق و ل) على النطق باللسان والتعبير باللفظ.",
+        aliases: ["قول", "قال", "أقوال", "مقال", "مقالة", "قائل", "مقول", "تقول"],
+        meanings: [
+          { dict: "لسان العرب", type: "حقيقي", text: "الكلام واللفظ الدال على معنى.", example: "قال قولاً سديداً." },
+          { dict: "مقاييس اللغة", type: "اصطلاحي", text: "الرأي والمذهب والاعتقاد.", example: "هذا قولُ جمهور العلماء." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "المقالة: بحث قصير في موضوع أدبي أو علمي.", example: "نشر مقالة في الصحيفة." }
+        ]
+      },
+      "حقق": {
+        root: "ح ق ق",
+        origin: "يدل الجذر (ح ق ق) على إحكام الشيء ووجوبه وثبوته.",
+        aliases: ["حق", "حقيقة", "حقوق", "تحقيق", "حقيقي", "استحقاق", "محقق", "أحق"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "الثبات والصدق واليقين نقيض الباطل.", example: "ظهر الحق وزهق الباطل." },
+          { dict: "لسان العرب", type: "اصطلاحي", text: "النصيب الواجب والمال المستحق والعدل.", example: "أعطِ كل ذي حقٍ حقه." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "التحقيق: فحص المخطوطات وضبطها أو التحري القضائي.", example: "حقق الباحث المخطوطة." }
+        ]
+      },
+      "غفر": {
+        root: "غ ف ر",
+        origin: "يدل الجذر (غ ف ر) على الستر والتغطية، ومنه المغفرة لأنها ستر الذنوب والتجاوز عنها.",
+        aliases: ["غفر", "غفران", "مغفرة", "استغفار", "غفار", "غفور", "مغفر"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "الستر والتغطية للشيء وصيانته.", example: "غفر المتاع في الوعاء أي ستره." },
+          { dict: "لسان العرب", type: "اصطلاحي", text: "تجاوز الله عن ذنب العبد وستره له.", example: "قال تعالى: ﴿وَاسْتَغْفِرُوا اللَّهَ إِنَّ اللَّهَ غَفُورٌ رَّحِيمٌ﴾." },
+          { dict: "القاموس المحيط", type: "حقيقي", text: "المِغْفَر: زرد من الدرع يلبس تحت القلنسوة لوقاية الرأس.", example: "لبس الفارس المغفر في القتال." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "الاستغفار: طلب المغفرة والصفح من الله.", example: "أكثر من الاستغفار." }
+        ]
+      },
+      "علو": {
+        root: "ع ل و",
+        origin: "يدل الجذر (ع ل و) على الارتفاع والسمو والشرف والغلبة.",
+        aliases: ["علي", "علاء", "علو", "عالي", "عالية", "أعلى", "تعالى", "استعلاء", "معالي", "علية"],
+        meanings: [
+          { dict: "مقاييس اللغة", type: "حقيقي", text: "الارتفاع والسمو فوق الشيء.", example: "علا البناء في السماء." },
+          { dict: "لسان العرب", type: "اصطلاحي", text: "الشرف والرفعة والقدر العظيم (رجلٌ عَلِيٌّ).", example: "بلغ منزلةً عالية بين قومه." },
+          { dict: "القاموس المحيط", type: "اصطلاحي", text: "العَلِيّ: اسم من أسماء الله الحسنى؛ الرفيع فوق خلقه.", example: "قال تعالى: ﴿وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "عَلِيّ: علم مذكر عربي مشهور، معناه الشريف رفيع الشأن.", example: "سُمّي عليّ لعلوّ قدره." }
+        ]
+      },
+      "أخذ": {
+        root: "أ خ ذ",
+        origin: "يدل الجذر (أ خ ذ) على التناول والحوز والتمسك.",
+        aliases: ["أخذ", "آخذ", "مأخذ", "اتخاذ", "مؤاخذة", "أخذة"],
+        meanings: [
+          { dict: "لسان العرب", type: "حقيقي", text: "التناول باليد وحوز الشيء.", example: "أخذ الكتاب بيمينه." },
+          { dict: "مقاييس اللغة", type: "مجازي", text: "الأسر والعقوبة والعتاب (المؤاخذة).", example: "لا تؤاخذني إن نسيت." },
+          { dict: "أساس البلاغة", type: "مجازي", text: "البدء والشروع في الفعل.", example: "أخذ الطفل يقرأ." },
+          { dict: "المعجم الوسيط", type: "اصطلاحي", text: "المأخذ: الوجهة أو العيب والنقد.", example: "أورد الناقد مآخذ على النص." }
+        ]
+      }
+    };
+
+    const DB_DICTS = [
+      { t: "lisanularab", n: "لسان العرب" },
+      { t: "maqayeesul_luga", n: "مقاييس اللغة" },
+      { t: "mujamul_shihah", n: "الصحاح" },
+      { t: "mufradat_alfajul_quran", n: "مفردات ألفاظ القرآن" },
+      { t: "lanelexcon", n: "لين (عربي–إنجليزي)", tree: true },
+    ];
+    const PER_DICT_LIMIT = 40;
+    let manifest = null;
+    const jsonCache = new Map();
+    function getJson(path) {
+      if (!jsonCache.has(path)) {
+        const job = fetch(path).then(r => {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        });
+        job.catch(() => jsonCache.delete(path));
+        jsonCache.set(path, job);
+      }
+      return jsonCache.get(path);
+    }
+
+    const dbIndex = new Map();      // normalized word -> [[table, id, chunk, word, parent]]
+    const loadedLetters = new Set();
+    const letterKey = w => stripDiacritics(w).charCodeAt(0).toString(16).padStart(4, "0");
+
+    async function loadLetters(words) {
+      if (!manifest) manifest = await getJson("data/manifest.json");
+      const keys = [...new Set(words.filter(w => stripDiacritics(w)).map(letterKey))]
+        .filter(k => manifest.letters.includes(k) && !loadedLetters.has(k));
+      await Promise.all(keys.map(async k => {
+        const shard = await getJson("data/i/" + k + ".json");
+        for (const [n, list] of Object.entries(shard.w)) dbIndex.set(n, list);
+        loadedLetters.add(k);
+      }));
+    }
+
+    function exactFirst(all, term) {
+      const exact = all.filter(x => x.w === normalizeStrict(term));
+      return exact.length ? exact : all;
+    }
+    function lookupTable(ti, term) {
+      const all = (dbIndex.get(stripDiacritics(term)) || []).filter(x => x[0] === ti)
+        .map(x => ({ id: x[1], chunk: x[2], w: x[3], parent: x[4] }));
+      return exactFirst(all, term);
+    }
+    const hasInTable = (ti, term) => (dbIndex.get(stripDiacritics(term)) || []).some(x => x[0] === ti);
+
+    // Possible base forms of a word, the least-modified first.
+    function wordForms(word) {
+      const w = normalizeStrict(word).replace(/\s+/g, "");
+      const prefixes = ["وبال", "وال", "فال", "بال", "كال", "ولل", "لل", "ال", "وسي", "وست", "سي", "ست", "سن", "و", "ف", "ب", "ك", "ل", "ي", "ت", "ن"];
+      const suffixes = ["تموها", "كما", "هما", "تما", "تم", "تن", "ون", "ين", "ات", "ان", "ها", "هم", "هن", "كم", "كن", "نا", "وا", "يه", "ية", "ه", "ة", "ي", "ك", "ت"];
+      const seen = new Set([w]);
+      let level = [w];
+      const forms = [w];
+      for (let depth = 0; depth < 3; depth++) {
+        const next = [];
+        const add = x => { if (x.length >= 2 && !seen.has(x)) { seen.add(x); next.push(x); forms.push(x); } };
+        for (const c of level) {
+          if (/^[يتنم]ست/.test(c) && c.length > 5) add("است" + c.slice(3));
+          for (const s of suffixes) if (c.endsWith(s) && c.length - s.length >= 3) add(c.slice(0, -s.length));
+          for (const p of prefixes) if (c.startsWith(p) && c.length - p.length >= 3) add(c.slice(p.length));
+        }
+        level = next;
+      }
+      return forms;
+    }
+
+    // Possible roots of a form, based on common Arabic word patterns.
+    function rootCandidates(form) {
+      const f = stripDiacritics(form);
+      const out = [];
+      const add = x => { if (x.length >= 2 && x.length <= 4 && !out.includes(x)) out.push(x); };
+      if (f.length <= 3) add(form);
+      const patterns = [
+        /^است(.)(.)ا(.)$/, /^است(.)(.)(.)$/, /^مست(.)(.)(.)$/,
+        /^م(.)(.)و(.)$/, /^م(.)ا(.)(.)$/, /^م(.)(.)ا(.)$/, /^م(.)(.)(.)ه?$/,
+        /^ت(.)(.)ي(.)$/, /^ا(.)ت(.)ا(.)$/, /^ا(.)ت(.)(.)$/, /^ان(.)(.)ا(.)$/, /^ان(.)(.)(.)$/,
+        /^ا(.)(.)ا(.)$/, /^(.)ا(.)(.)$/, /^(.)ا(.)[يو](.)$/, /^(.)(.)[اوي](.)$/, /^(.)(.)ا(.)ه$/,
+        /^ت(.)ا(.)(.)$/, /^ت(.)(.)(.)$/, /^ا(.)(.)(.)$/, /^م(.)(.)(.)$/
+      ];
+      if (/^اي.ا.$/.test(f)) add("أ" + f[2] + f[4]);     // إيمان -> أمن
+      const hamza = f.match(/^(.)ا[ئء](.)ه?$/);          // طائر -> طار (طير)
+      if (hamza) add(hamza[1] + "ا" + hamza[2]);
+      for (const re of patterns) {
+        const m = f.match(re);
+        if (m) add(m.slice(1).join(""));
+      }
+      if (f.length === 4) add(form);
+      return out;
+    }
+
+    function isKnownRoot(term) {
+      // tables 0, 1 and 2 are Lisan, Maqayis and al-Sihah: all filed by root
+      return hasInTable(0, term) || hasInTable(1, term) || hasInTable(2, term);
+    }
+
+    // Root spellings to try: doubled and weak-ending variants included.
+    function rootSpellings(r) {
+      if (r.length === 2) return [r, r + r[1]];
+      if (r.length === 3 && /[اي]$/.test(r)) return [r, r.slice(0, 2) + "و", r.slice(0, 2) + "ي"];
+      if (r.length === 3 && r[1] === r[2]) return [r, r.slice(0, 2)];
+      return [r];
+    }
+
+    // Returns { form, root } using the database itself.
+    function resolveInDb(query) {
+      const forms = wordForms(query);
+      for (const form of forms) {
+        for (const candidate of rootCandidates(form)) {
+          if (candidate.length === 3 && candidate[1] === "ا" &&
+              ["و", "ي"].some(c => isKnownRoot(candidate[0] + c + candidate[2]))) return { form, root: candidate };
+          const root = rootSpellings(candidate).find(isKnownRoot);
+          if (root) return { form, root };
+        }
+      }
+      const form = forms.find(x => dbIndex.has(stripDiacritics(x)));
+      return form ? { form, root: "" } : null;
+    }
+
+    function cleanMeaning(raw) {
+      const html = String(raw || "")
+        .replace(/\\n/g, "\n")
+        .replace(/<br\s*\/?>|<\/(tr|table|center)>/gi, "\n")
+        .replace(/<\/td>/gi, " ")
+        .replace(/<\/?(i|b|h\d?|center|table|tbody|tr|td|br)\b[^>]*>/gi, "")
+        .replace(/\|/g, "\n");
+      const area = document.createElement("textarea");
+      area.innerHTML = html;
+      return area.value.replace(/\n{3,}/g, "\n\n").trim();
+    }
+
+    async function searchFullSqlDb(queryWord) {
+      const forms = wordForms(queryWord);
+      await loadLetters([...forms, ...forms.flatMap(rootCandidates)]);
+      const found = resolveInDb(queryWord);
+      if (!found) return null;
+      // A hollow root such as قال is filed under قول and/or قيل.
+      let hollow = [];
+      if (found.root.length === 3 && found.root[1] === "ا") {
+        const options = ["و", "ي"].map(c => found.root[0] + c + found.root[2]);
+        await loadLetters(options);
+        hollow = options.filter(isKnownRoot);
+      }
+      const terms = [...new Set([normalizeStrict(queryWord), found.form, found.root, ...hollow].filter(Boolean))];
+      await loadLetters(terms);
+      const shownRoots = hollow.length ? hollow : [found.root].filter(Boolean);
+      if (found.root.length === 3 && found.root[2] === "ا") {
+        const options = ["و", "ي"].map(c => found.root.slice(0, 2) + c);
+        await loadLetters(options);
+        const known = options.filter(isKnownRoot);
+        if (known.length) { terms.push(...known); shownRoots.splice(0, shownRoots.length, ...known, found.root); await loadLetters(terms); }
+      }
+      await loadLetters(terms);
+
+      const perDict = await Promise.all(DB_DICTS.map(async (d, ti) => {
+        const refs = new Map(); // id -> {chunk, parent}
+        const add = (id, chunk, parent) => { if (!refs.has(id)) refs.set(id, { chunk, parent }); };
+        for (const term of terms) {
+          for (const h of lookupTable(ti, term)) add(h.id, h.chunk, h.parent);
+        }
+        if (!refs.size) return [];
+        const file = n => getJson("data/" + ti + "/" + n + ".json");
+        if (d.tree) {
+          // Add the whole root family of every matched entry.
+          const parents = new Map();
+          for (const ref of [...refs.values()].slice(0, 200)) parents.set(ref.parent, ref.chunk);
+          for (const [p, chunk] of [...parents].sort((a, b) => a[0] - b[0])) {
+            for (const id of ((await file(chunk)).f[p] || []).slice(0, 80)) add(id, chunk, p);
+          }
+        }
+        const out = [];
+        for (const [id, ref] of refs) {
+          const row = (await file(ref.chunk)).r[id];
+          if (!row) continue;
+          const text = cleanMeaning(row[1]);
+          if (!text || text === row[0]) continue;
+          out.push({ dict: d.n, type: String(row[0]).replace(/\|/g, "، "), text, example: "" });
+          if (out.length >= PER_DICT_LIMIT) break;
+        }
+        return out;
+      }));
+      const meanings = perDict.flat();
+      return meanings.length ? { root: shownRoots[0] || "", roots: shownRoots, form: found.form, meanings } : null;
+    }
+
+    function showStats() {
+      const put = (id, value, label) => {
+        const el = document.getElementById(id);
+        el.textContent = value.toLocaleString("en-US");
+        if (label) el.nextElementSibling.textContent = label;
+      };
+      put("statRoots", manifest.counts.lisanularab, "مادة في لسان العرب");
+      put("statMeanings", Object.values(manifest.counts).reduce((a, b) => a + b, 0), "سجل معجمي");
+      put("statDicts", manifest.tables.length, "معاجم");
+    }
+
+    // State
+    let customLexicon = {};
+    let favorites = [];
+    let history = [];
+    let currentResult = null;
+    let activeDictFilter = "الكل";
+    let activeEraFilter = "all";
+
+    // Safe Storage Helpers
+    function safeGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore storage quota / sandbox restrictions
+      }
+    }
+
+    // Arabic Normalization & Morphological Analyzer
+    function stripDiacritics(str) {
+      return str
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .trim();
+    }
+
+    function normalizeStrict(str) {
+      return str.replace(/[\u064B-\u065F\u0670\u0640]/g, "").trim();
+    }
+
+    function getAllLexicon() {
+      return Object.assign({}, LEXICON, customLexicon);
+    }
+
+    function analyzeWord(rawInput) {
+      const cleaned = normalizeStrict(rawInput);
+      const norm = stripDiacritics(cleaned);
+      if (!norm) return null;
+
+      const db = getAllLexicon();
+
+      // 1. Direct root match or alias match
+      for (const key of Object.keys(db)) {
+        const entry = db[key];
+        if (stripDiacritics(key) === norm) {
+          return { entryKey: key, entry, query: cleaned, stripped: norm, matchType: "تطابق مباشر مع الجذر", weight: "فَعَلَ" };
+        }
+        if (entry.aliases && entry.aliases.some(a => stripDiacritics(a) === norm)) {
+          return { entryKey: key, entry, query: cleaned, stripped: norm, matchType: "تطابق عبر الاشتقاق", weight: guessWeight(cleaned, key) };
+        }
+      }
+
+      // 2. Algorithmic prefix & suffix stripping
+      const prefixes = ["وال", "فال", "بال", "كال", "لل", "ال", "يست", "تست", "نست", "است", "مست", "مت", "يت", "تت", "نت", "و", "ف", "ب", "ك", "ل", "س", "م", "ي", "ت", "ن", "أ", "ا"];
+      const suffixes = ["ون", "ين", "ات", "ان", "ها", "هم", "هن", "كم", "كن", "نا", "يه", "ه", "ي", "ك"];
+
+      let candidates = [norm];
+      for (const p of prefixes) {
+        if (norm.startsWith(p) && norm.length - p.length >= 2) {
+          candidates.push(norm.slice(p.length));
+        }
+      }
+
+      let expanded = [];
+      for (const c of candidates) {
+        expanded.push(c);
+        for (const s of suffixes) {
+          if (c.endsWith(s) && c.length - s.length >= 2) {
+            expanded.push(c.slice(0, c.length - s.length));
+          }
+        }
+      }
+
+      // Remove common infixes (ت after 1st char, ا after 1st char, و/ي before last char)
+      let finalCandidates = [];
+      for (const c of expanded) {
+        finalCandidates.push(c);
+        if (c.length === 4 && c[1] === "ا") finalCandidates.push(c[0] + c.slice(2));
+        if (c.length === 4 && c[1] === "ت") finalCandidates.push(c[0] + c.slice(2));
+        if (c.length === 4 && (c[2] === "و" || c[2] === "ي" || c[2] === "ا")) finalCandidates.push(c.slice(0, 2) + c[3]);
+      }
+
+      for (const cand of finalCandidates) {
+        for (const key of Object.keys(db)) {
+          if (stripDiacritics(key) === cand) {
+            return { entryKey: key, entry: db[key], query: cleaned, stripped: cand, matchType: "استخراج صرفي آلي للجذر", weight: guessWeight(cleaned, key) };
+          }
+        }
+      }
+
+      // 3. Fallback morphological guess when word is not in local dataset
+      const probableRoot = finalCandidates.find(c => c.length === 3) || finalCandidates[finalCandidates.length - 1] || norm;
+      return {
+        entryKey: null,
+        entry: null,
+        query: cleaned,
+        stripped: probableRoot,
+        matchType: "تحليل صرفي تقديري",
+        weight: guessWeight(cleaned, probableRoot)
+      };
+    }
+
+    function guessWeight(word, root) {
+      const w = stripDiacritics(word);
+      if (w.startsWith("است")) return "اسْتَفْعَلَ / اسْتِفْعال";
+      if (w.startsWith("مست")) return "مُسْتَفْعِل / مُسْتَفْعَل";
+      if (w.startsWith("م") && w.length >= 4) return "مَفْعول / مَفْعَل / مُفَعِّل";
+      if (w.startsWith("ت") && w.length >= 4) return "تَفَعُّل / تَفْعيل";
+      if (w.length === 4 && w[1] === "ا") return "فاعِل";
+      if (w.length === 3) return "فَعَلَ / فَعْل";
+      return "مشتق صرفي";
+    }
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    // Copy helper
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("تم النسخ بنجاح")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("تم النسخ بنجاح");
+      } catch (e) {
+        showToast("تعذر النسخ التلقائي");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Stats update
+    function updateStats() {
+      const db = getAllLexicon();
+      const keys = Object.keys(db);
+      let totalMeanings = 0;
+      keys.forEach(k => totalMeanings += (db[k].meanings ? db[k].meanings.length : 0));
+      document.getElementById("statRoots").textContent = keys.length;
+      document.getElementById("statMeanings").textContent = totalMeanings;
+      document.getElementById("statDicts").textContent = DICTIONARIES.length;
+    }
+
+    // Render Search Result
+    function renderResult(res) {
+      const container = document.getElementById("resultContainer");
+      if (!res) {
+        container.innerHTML = "";
+        return;
+      }
+
+      if (!res.entry) {
+        container.innerHTML = `
+          <div class="card">
+            <div class="result-header">
+              <div>
+                <div class="word-heading">
+                  <span class="word-main">${escapeHtml(res.query)}</span>
+                  <span class="root-pill">الجذر المقدر: ${escapeHtml(res.stripped.split("").join(" "))}</span>
+                </div>
+                <div class="counter-badges">
+                  <span class="count-badge" id="liveStatusBadge">جارٍ البحث في القاموس الحي (ويكاموس)...</span>
+                </div>
+              </div>
+            </div>
+            <div class="morph-box">
+              <div class="morph-item"><strong>التحليل الصرفي:</strong> ${escapeHtml(res.matchType)}</div>
+              <div class="morph-item"><strong>الوزن التقريبي:</strong> ${escapeHtml(res.weight)}</div>
+            </div>
+            <div id="liveResultArea" style="font-size:0.92rem;color:var(--text-muted);">
+              يتم الآن جلب المعاني من المصدر اللغوي المباشر...
+            </div>
+          </div>
+        `;
+        fetchLiveMeaning(res.query, res.stripped);
+        return;
+      }
+
+      const entry = res.entry;
+      const allMeanings = entry.meanings || [];
+      const uniqueDicts = [...new Set(allMeanings.map(m => m.dict))];
+      const filtered = activeDictFilter === "الكل"
+        ? allMeanings
+        : allMeanings.filter(m => m.dict === activeDictFilter);
+
+      const isFav = favorites.includes(res.entryKey);
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="result-header">
+            <div>
+              <div class="word-heading">
+                <span class="word-main">${escapeHtml(res.query)}</span>
+                <span class="root-pill">الجذر: ${escapeHtml(entry.root)}</span>
+              </div>
+              <div class="counter-badges">
+                <span class="count-badge">عدد المعاني: ${allMeanings.length} معانٍ</span>
+                <span class="count-badge">وردت في ${uniqueDicts.length} معاجم</span>
+              </div>
+            </div>
+            <div class="result-actions">
+              <button id="favToggleBtn" type="button" class="btn-outline ${isFav ? "active" : ""}">
+                ${isFav ? "محفوظة في المفضلة" : "حفظ في المفضلة"}
+              </button>
+              <button id="copyAllBtn" type="button" class="btn-outline">نسخ البطاقة</button>
+            </div>
+          </div>
+
+          <div class="morph-box">
+            <div class="morph-item"><strong>طريقة المطابقة:</strong> ${escapeHtml(res.matchType)}</div>
+            <div class="morph-item"><strong>الوزن الصرفي:</strong> ${escapeHtml(res.weight)}</div>
+          </div>
+
+          ${entry.origin ? `<div class="origin-box">
+            <div class="origin-title">الأصل الدلالي الجامع للجذر</div>
+            <div>${escapeHtml(entry.origin)}</div>
+          </div>` : ""}
+
+          <div class="filter-scroll" id="dictFilterBar">
+            <button type="button" class="filter-pill ${activeDictFilter === "الكل" ? "active" : ""}" data-dict="الكل">الكل (${allMeanings.length})</button>
+            ${uniqueDicts.map(d => {
+              const cnt = allMeanings.filter(m => m.dict === d).length;
+              return `<button type="button" class="filter-pill ${activeDictFilter === d ? "active" : ""}" data-dict="${escapeHtml(d)}">${escapeHtml(d)} (${cnt})</button>`;
+            }).join("")}
+          </div>
+
+          <div class="meanings-list">
+            ${filtered.map((m, idx) => `
+              <div class="meaning-item">
+                <div class="meaning-top">
+                  <div class="meaning-meta">
+                    <span class="meaning-num">${idx + 1}</span>
+                    <span class="dict-tag">${escapeHtml(m.dict)}</span>
+                    <span class="type-tag">${escapeHtml(m.type)}</span>
+                  </div>
+                  <button type="button" class="btn-outline copy-single-btn" data-index="${idx}" style="padding:4px 10px;font-size:0.78rem;">نسخ</button>
+                </div>
+                ${m.text.length > 600
+                  ? `<details class="long-meaning"><summary><span class="preview">${escapeHtml(m.text.slice(0, 350))}…</span><span class="more">عرض النص كاملاً</span><span class="less">طيّ النص</span></summary><div class="meaning-text">${escapeHtml(m.text)}</div></details>`
+                  : `<div class="meaning-text">${escapeHtml(m.text)}</div>`}
+                ${m.example ? `<div class="meaning-example"><strong>شاهد / مثال:</strong> ${escapeHtml(m.example)}</div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      // Bind dynamic listeners
+      document.getElementById("favToggleBtn").addEventListener("click", () => {
+        toggleFavorite(res.entryKey);
+        renderResult(res);
+      });
+
+      document.getElementById("copyAllBtn").addEventListener("click", () => {
+        const lines = [
+          `الكلمة: ${res.query} (الجذر: ${entry.root})`,
+          `عدد المعاني: ${allMeanings.length}`,
+          ...(entry.origin ? [`الأصل: ${entry.origin}`] : []),
+          ...allMeanings.map((m, i) => `${i + 1}. [${m.dict}] ${m.text} ${m.example ? " — (" + m.example + ")" : ""}`)
+        ];
+        copyText(lines.join("\n"));
+      });
+
+      document.querySelectorAll("#dictFilterBar .filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeDictFilter = btn.getAttribute("data-dict");
+          renderResult(res);
+        });
+      });
+
+      document.querySelectorAll(".copy-single-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = filtered[Number(btn.getAttribute("data-index"))];
+          if (item) copyText(`${res.query} [${item.dict}]: ${item.text}`);
+        });
+      });
+    }
+
+    async function queryWiktionaryTitle(title) {
+      try {
+        const url = "https://ar.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext=1&redirects=1&titles=" +
+          encodeURIComponent(title) + "&format=json&origin=*";
+        const resp = await fetch(url);
+        if (!resp.ok) return null;
+        const data = await resp.json();
+        const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+        if (!pages.length || pages[0].missing || !pages[0].extract) return null;
+        const lines = pages[0].extract
+          .split(/\n+/)
+          .map(l => l.trim())
+          .filter(l => l.length > 8 && !l.startsWith("==") && !/^أصد:/.test(l) && !/\/[^/]+\/$/.test(l));
+        return lines.length ? { title: pages[0].title, items: lines.slice(0, 14) } : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function fetchLiveMeaning(queryWord, rootGuess) {
+      const badge = document.getElementById("liveStatusBadge");
+      const area = document.getElementById("liveResultArea");
+      if (!badge || !area) return;
+
+      const cleanQ = normalizeStrict(queryWord);
+      const cleanRoot = normalizeStrict(rootGuess);
+      try {
+        // 1. Exact word in Arabic Wiktionary
+        let result = await queryWiktionaryTitle(cleanQ);
+
+        // 2. Extracted root in Arabic Wiktionary (e.g. حمدون -> حمد, حنان -> حنن)
+        if (!result && cleanRoot && cleanRoot !== cleanQ) {
+          result = await queryWiktionaryTitle(cleanRoot);
+        }
+
+        // 3. Full-text search in Arabic Wiktionary
+        if (!result) {
+          const searchUrl = "https://ar.wiktionary.org/w/api.php?action=query&list=search&srsearch=" +
+            encodeURIComponent(cleanRoot || cleanQ) + "&srlimit=3&format=json&origin=*";
+          const sResp = await fetch(searchUrl);
+          if (sResp.ok) {
+            const sData = await sResp.json();
+            const hits = sData && sData.query && sData.query.search ? sData.query.search : [];
+            for (const h of hits) {
+              result = await queryWiktionaryTitle(h.title);
+              if (result) break;
+            }
+          }
+        }
+
+        if (result) {
+          badge.textContent = "عدد المعاني المجلوبة: " + result.items.length + " (" + result.title + ")";
+          area.innerHTML = `
+            <div class="meanings-list">
+              ${result.items.map((txt, idx) => `
+                <div class="meaning-item">
+                  <div class="meaning-top">
+                    <div class="meaning-meta">
+                      <span class="meaning-num">${idx + 1}</span>
+                      <span class="dict-tag">ويكاموس العربي — ${escapeHtml(result.title)}</span>
+                    </div>
+                  </div>
+                  <div class="meaning-text">${escapeHtml(txt)}</div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+          return;
+        }
+
+        badge.textContent = "عدد المعاني المسجلة: 0";
+        area.innerHTML = "لم يُعثر على هذه الكلمة أو جذرها (<strong>" + escapeHtml(cleanRoot) + "</strong>).";
+      } catch (err) {
+        badge.textContent = "تعذر الاتصال بالقاموس الحي";
+        area.innerHTML = "لم تُعثر على نتيجة في المعاجم، وتعذر الاتصال بويكاموس.";
+      }
+    }
+
+    let searchTicket = 0;
+    async function performSearch(word) {
+      if (!word || !word.trim()) return;
+      document.getElementById("searchInput").value = word.trim();
+      activeDictFilter = "الكل";
+      currentResult = analyzeWord(word);
+      if (!currentResult) return;
+      const ticket = ++searchTicket;
+      const query = currentResult.query;
+      document.getElementById("resultContainer").innerHTML = '<div class="card">جاري البحث في المعاجم...</div>';
+      let hit = null;
+      try {
+        hit = await searchFullSqlDb(query);
+      } catch (e) {
+        if (ticket === searchTicket) {
+          document.getElementById("resultContainer").innerHTML = '<div class="card">تعذر جلب البيانات. تأكد من اتصال الإنترنت ثم اضغط «ابحث» مرة أخرى.</div>';
+        }
+        return;
+      }
+      if (ticket !== searchTicket) return; // a newer search has started
+      // Built-in sample texts are unverified: never show them as dictionary results.
+      if (!hit && currentResult.entryKey && !customLexicon[currentResult.entryKey]) {
+        currentResult.entry = null;
+        currentResult.entryKey = null;
+      }
+      if (hit) {
+        currentResult.entryKey = currentResult.query;
+        currentResult.stripped = hit.root || hit.form;
+        currentResult.matchType = "من قاعدة المعاجم الكاملة";
+        currentResult.weight = guessWeight(currentResult.query, currentResult.stripped);
+        currentResult.entry = { root: hit.roots.length ? hit.roots.map(r => r.split("").join(" ")).join(" / ") : "غير محدد", origin: "", meanings: hit.meanings };
+      }
+      renderResult(currentResult);
+
+      // Save to history
+      const clean = word.trim();
+      history = [clean, ...history.filter(h => h !== clean)].slice(0, 15);
+      safeSet("mojam_history", history);
+      renderFavsAndHistory();
+    }
+
+    function toggleFavorite(rootKey) {
+      if (!rootKey) return;
+      if (favorites.includes(rootKey)) {
+        favorites = favorites.filter(f => f !== rootKey);
+        showToast("أُزيلت من المفضلة");
+      } else {
+        favorites = [rootKey, ...favorites];
+        showToast("حُفظت في المفضلة");
+      }
+      safeSet("mojam_favs", favorites);
+      renderFavsAndHistory();
+    }
+
+    function renderDictionaries() {
+      const grid = document.getElementById("dictGrid");
+      const list = activeEraFilter === "all"
+        ? DICTIONARIES
+        : DICTIONARIES.filter(d => d.era === activeEraFilter);
+
+      grid.innerHTML = list.map(d => `
+        <div class="dict-card">
+          <div class="dict-card-head">
+            <div class="dict-name">${escapeHtml(d.name)}</div>
+            <span class="era-badge">${escapeHtml(d.era)}</span>
+          </div>
+          <div class="dict-author">${escapeHtml(d.author)}</div>
+          <div class="dict-detail"><strong>المنهج:</strong> ${escapeHtml(d.school)}</div>
+          <div class="dict-detail">${escapeHtml(d.note)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderRootsExplorer() {
+      const db = getAllLexicon();
+      const grid = document.getElementById("rootsGrid");
+      grid.innerHTML = Object.keys(db).map(k => {
+        const count = db[k].meanings ? db[k].meanings.length : 0;
+        return `
+          <div class="root-card" data-root="${escapeHtml(k)}">
+            <div class="root-letters">${escapeHtml(k)}</div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".root-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const r = card.getAttribute("data-root");
+          switchView("view-search");
+          performSearch(r);
+        });
+      });
+    }
+
+    function generateMorphPatterns(rootInput) {
+      const clean = stripDiacritics(rootInput).replace(/\s+/g, "");
+      const grid = document.getElementById("patternsGrid");
+      if (clean.length !== 3) {
+        grid.innerHTML = `<div style="grid-column:1/-1;color:var(--text-muted);font-size:0.86rem;">أدخل جذراً ثلاثياً من 3 أحرف بالضبط (مثل: علم، كتب، فتح).</div>`;
+        return;
+      }
+      const [c1, c2, c3] = clean.split("");
+      const patterns = [
+        { label: "الماضي (فَعَلَ)", word: `${c1}${c2}${c3}` },
+        { label: "اسم الفاعل (فاعِل)", word: `${c1}ا${c2}${c3}` },
+        { label: "اسم المفعول (مَفْعول)", word: `م${c1}${c2}و${c3}` },
+        { label: "اسم المكان (مَفْعَل)", word: `م${c1}${c2}${c3}` },
+        { label: "الصفة المشبهة (فَعيل)", word: `${c1}${c2}ي${c3}` },
+        { label: "مزيد بالهمزة (أَفْعَلَ)", word: `أ${c1}${c2}${c3}` },
+        { label: "مزيد بالتاء (افْتَعَلَ)", word: `ا${c1}ت${c2}${c3}` },
+        { label: "طلب الفعل (اسْتَفْعَلَ)", word: `است${c1}${c2}${c3}` }
+      ];
+      grid.innerHTML = patterns.map(p => `
+        <div class="pattern-box">
+          <div class="pattern-word">${escapeHtml(p.word)}</div>
+          <div class="pattern-label">${escapeHtml(p.label)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderFavsAndHistory() {
+      const db = getAllLexicon();
+      const favList = document.getElementById("favList");
+      if (!favorites.length) {
+        favList.innerHTML = `<div class="empty-state">لا توجد كلمات محفوظة في المفضلة بعد.</div>`;
+      } else {
+        favList.innerHTML = favorites.map(f => {
+          const count = db[f] && db[f].meanings ? db[f].meanings.length : 0;
+          return `
+            <div class="list-row">
+              <div class="list-row-main" data-word="${escapeHtml(f)}">
+                <strong>${escapeHtml(f)}</strong>
+                
+              </div>
+              <button type="button" class="btn-danger remove-fav-btn" data-word="${escapeHtml(f)}">إزالة</button>
+            </div>
+          `;
+        }).join("");
+
+        favList.querySelectorAll(".list-row-main").forEach(el => {
+          el.addEventListener("click", () => {
+            switchView("view-search");
+            performSearch(el.getAttribute("data-word"));
+          });
+        });
+        favList.querySelectorAll(".remove-fav-btn").forEach(btn => {
+          btn.addEventListener("click", () => toggleFavorite(btn.getAttribute("data-word")));
+        });
+      }
+
+      const historyList = document.getElementById("historyList");
+      if (!history.length) {
+        historyList.innerHTML = `<div class="empty-state">سجل البحث فارغ حالياً.</div>`;
+      } else {
+        historyList.innerHTML = history.map(h => `
+          <div class="list-row">
+            <div class="list-row-main" data-word="${escapeHtml(h)}">${escapeHtml(h)}</div>
+            <span style="font-size:0.78rem;color:var(--primary);font-weight:700;">عرض</span>
+          </div>
+        `).join("");
+
+        historyList.querySelectorAll(".list-row-main").forEach(el => {
+          el.addEventListener("click", () => {
+            switchView("view-search");
+            performSearch(el.getAttribute("data-word"));
+          });
+        });
+      }
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(n => {
+        n.classList.toggle("active", n.getAttribute("data-view") === viewId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Initialization
+    window.addEventListener("DOMContentLoaded", () => {
+      favorites = safeGet("mojam_favs", []);
+      history = safeGet("mojam_history", []);
+      customLexicon = safeGet("mojam_custom", {});
+      if (safeGet("mojam_dark", false)) document.body.classList.add("dark");
+
+      // Quick chips
+      const quickWords = ["عين", "علم", "كتب", "ضرب", "يستغفرون", "المكتبة", "سبح", "عدل"];
+      const chipsContainer = document.getElementById("quickChips");
+      chipsContainer.innerHTML = quickWords.map(w => `<button type="button" class="chip" data-word="${w}">${w}</button>`).join("");
+      chipsContainer.querySelectorAll(".chip").forEach(c => {
+        c.addEventListener("click", () => performSearch(c.getAttribute("data-word")));
+      });
+
+      // Search form
+      document.getElementById("searchForm").addEventListener("submit", e => {
+        e.preventDefault();
+        performSearch(document.getElementById("searchInput").value);
+      });
+
+      // Bottom nav
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+      });
+
+      // Theme toggle
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const isDark = document.body.classList.toggle("dark");
+        safeSet("mojam_dark", isDark);
+      });
+
+      // Dictionary era filter
+      document.querySelectorAll("#view-dicts .filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#view-dicts .filter-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeEraFilter = btn.getAttribute("data-era");
+          renderDictionaries();
+        });
+      });
+
+
+      // Root pattern generator
+      document.getElementById("rootGenBtn").addEventListener("click", () => {
+        generateMorphPatterns(document.getElementById("rootGenInput").value);
+      });
+
+      // Clear history modal
+      const modal = document.getElementById("confirmModal");
+      document.getElementById("clearHistoryBtn").addEventListener("click", () => modal.classList.add("open"));
+      document.getElementById("cancelClearBtn").addEventListener("click", () => modal.classList.remove("open"));
+      document.getElementById("confirmClearBtn").addEventListener("click", () => {
+        history = [];
+        safeSet("mojam_history", history);
+        renderFavsAndHistory();
+        modal.classList.remove("open");
+        showToast("تم مسح سجل البحث");
+      });
+
+      // JSON import
+      const fileInput = document.getElementById("jsonImportInput");
+      document.getElementById("jsonImportBtn").addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (typeof parsed === "object" && parsed !== null) {
+              customLexicon = Object.assign({}, customLexicon, parsed);
+              safeSet("mojam_custom", customLexicon);
+              renderRootsExplorer();
+              showToast("تم استيراد المواد المعجمية بنجاح");
+            }
+          } catch (err) {
+            showToast("صيغة ملف JSON غير صالحة");
+          }
+        };
+        reader.readAsText(file);
+        fileInput.value = "";
+      });
+
+      renderDictionaries();
+      renderRootsExplorer();
+      renderFavsAndHistory();
+      generateMorphPatterns("علم");
+      performSearch("عين");
+
+      loadLetters([]).then(showStats).catch(() => {});
+      if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  </script>
+</body>
+</html>
