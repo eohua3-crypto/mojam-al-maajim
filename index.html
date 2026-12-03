@@ -1591,17 +1591,20 @@
     }
 
     // Arabic Normalization & Morphological Analyzer
+    // Harakat, Quranic annotation marks (small high signs etc.) and tatweel.
+    const MARKS_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u0640\u06D6-\u06ED\u08D3-\u08FF]/g;
     function stripDiacritics(str) {
       return str
-        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
-        .replace(/[أإآ]/g, "ا")
+        .replace(MARKS_RE, "")
+        .replace(/ءا/g, "ا")
+        .replace(/[أإآٱٲٳ]/g, "ا")
         .replace(/ى/g, "ي")
         .replace(/ة/g, "ه")
         .trim();
     }
 
     function normalizeStrict(str) {
-      return str.replace(/[\u064B-\u065F\u0670\u0640]/g, "").trim();
+      return str.replace(MARKS_RE, "").replace(/ءا/g, "آ").replace(/[ٱٲٳ]/g, "ا").trim();
     }
 
     function getAllLexicon() {
