@@ -1537,7 +1537,10 @@
     }
     function rankByVowels(meanings, raw) {
       const qUnits = toUnits(raw.trim().split(/\s+/)[0] || "").filter(u => u.letter || u.m.size);
-      if (!qUnits.some(u => u.m.size)) return meanings;
+      if (!qUnits.some(u => u.m.size)) {
+        return meanings.map((x, i) => ({ x, i, en: x.dict.includes("لين") }))
+          .sort((a, b) => (a.en - b.en) || (a.i - b.i)).map(o => o.x);
+      }
       const qPlain = qUnits.map(u => ({ n: u.n, m: new Set(), letter: u.letter }));
       const score = text => {
         const all = toUnits(text);
@@ -1549,8 +1552,10 @@
         if (anyHit) return headSame ? 2 : 3;
         return headSame ? 0 : 1;                        // headword is the same letters with other vowels
       };
-      return meanings.map((x, i) => ({ x, i, sc: score(x.text) }))
-        .sort((a, b) => (b.sc - a.sc) || (a.i - b.i)).map(o => o.x);
+      // Arabic dictionaries first, the English one (Lane) last; vowel match decides inside each group.
+      const isEn = x => x.dict.includes("لين");
+      return meanings.map((x, i) => ({ x, i, en: isEn(x), sc: score(x.text) }))
+        .sort((a, b) => (a.en - b.en) || (b.sc - a.sc) || (a.i - b.i)).map(o => o.x);
     }
 
     async function searchFullSqlDb(queryWord) {
