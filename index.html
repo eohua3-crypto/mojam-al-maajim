@@ -1499,6 +1499,60 @@
       return area.value.replace(/\n{3,}/g, "\n\n").trim();
     }
 
+    // Vowel-aware ranking: when the user types harakat (بِر vs بَرّ), meanings whose text
+    // contains the word with those same vowels are listed first.
+    let currentRawQuery = "";
+    const VOWEL_RE = /[\u064B-\u0652\u0670]/;
+    const ARABIC_LETTER_RE = /[\u0621-\u064A\u0671-\u06D3]/;
+    function toUnits(str) {
+      const units = [];
+      for (const ch of str) {
+        if (ARABIC_LETTER_RE.test(ch)) units.push({ n: stripDiacritics(ch), m: new Set(), letter: true });
+        else if (VOWEL_RE.test(ch)) { if (units.length && units[units.length - 1].letter) units[units.length - 1].m.add(ch === "\u0670" ? "\u064E" : ch); }
+        else if (!MARKS_RE.test(ch)) units.push({ n: ch, m: new Set(), letter: false });
+        MARKS_RE.lastIndex = 0;
+      }
+      return units;
+    }
+    function vowelMatches(textUnits, qUnits) {
+      const m = qUnits.length;
+      const prefixes = "وفبكل";
+      for (let i = 0; i + m <= textUnits.length; i++) {
+        let ok = true;
+        for (let j = 0; j < m && ok; j++) {
+          const t = textUnits[i + j], q = qUnits[j];
+          if (t.n !== q.n) ok = false;
+          else for (const v of q.m) if (!t.m.has(v)) { ok = false; break; }
+        }
+        if (!ok) continue;
+        const next = textUnits[i + m];
+        if (next && next.letter) continue; // must end the word
+        const prev = textUnits[i - 1], prev2 = textUnits[i - 2];
+        const startOk = !prev || !prev.letter ||
+          (prefixes.includes(prev.n) && (!prev2 || !prev2.letter)) ||
+          (prev.n === "ل" && prev2 && prev2.n === "ا" && !(textUnits[i - 3] && textUnits[i - 3].letter));
+        if (startOk) return true;
+      }
+      return false;
+    }
+    function rankByVowels(meanings, raw) {
+      const qUnits = toUnits(raw.trim().split(/\s+/)[0] || "").filter(u => u.letter || u.m.size);
+      if (!qUnits.some(u => u.m.size)) return meanings;
+      const qPlain = qUnits.map(u => ({ n: u.n, m: new Set(), letter: u.letter }));
+      const score = text => {
+        const all = toUnits(text);
+        const head = toUnits(text.slice(0, 40));
+        const headHit = vowelMatches(head, qUnits);
+        const headSame = vowelMatches(head, qPlain);   // same letters, any vowels
+        const anyHit = headHit || vowelMatches(all, qUnits);
+        if (headHit) return 4;                          // headword has the typed vowels
+        if (anyHit) return headSame ? 2 : 3;
+        return headSame ? 0 : 1;                        // headword is the same letters with other vowels
+      };
+      return meanings.map((x, i) => ({ x, i, sc: score(x.text) }))
+        .sort((a, b) => (b.sc - a.sc) || (a.i - b.i)).map(o => o.x);
+    }
+
     async function searchFullSqlDb(queryWord) {
       const forms = wordForms(queryWord);
       await loadLetters([...forms, ...forms.flatMap(rootCandidates)]);
@@ -1549,7 +1603,7 @@
         }
         return out;
       }));
-      const meanings = perDict.flat();
+      const meanings = rankByVowels(perDict.flat(), currentRawQuery);
       return meanings.length ? { root: shownRoots[0] || "", roots: shownRoots, form: found.form, meanings } : null;
     }
 
@@ -1960,6 +2014,7 @@
       const query = currentResult.query;
       document.getElementById("resultContainer").innerHTML = '<div class="card">جاري البحث في المعاجم...</div>';
       let hit = null;
+      currentRawQuery = word;
       try {
         hit = await searchFullSqlDb(query);
       } catch (e) {
