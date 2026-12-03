@@ -1535,27 +1535,33 @@
       }
       return false;
     }
+    // Returns { list, all, filtered }. With harakat typed, only meanings whose vowels agree are kept
+    // (Arabic root-wide entries are kept when the vowelled form occurs in them; Lane's separate
+    // headwords must match exactly). Arabic dictionaries come first, Lane (English) last.
     function rankByVowels(meanings, raw) {
+      const isEn = x => x.dict.includes("لين");
       const qUnits = toUnits(raw.trim().split(/\s+/)[0] || "").filter(u => u.letter || u.m.size);
+      const byLang = arr => arr.map((o, i) => ({ o, i })).sort((a, b) => (isEn(a.o.x || a.o) - isEn(b.o.x || b.o)) || (a.i - b.i)).map(z => z.o);
       if (!qUnits.some(u => u.m.size)) {
-        return meanings.map((x, i) => ({ x, i, en: x.dict.includes("لين") }))
-          .sort((a, b) => (a.en - b.en) || (a.i - b.i)).map(o => o.x);
+        const all = byLang(meanings);
+        return { list: all, all, filtered: false };
       }
       const qPlain = qUnits.map(u => ({ n: u.n, m: new Set(), letter: u.letter }));
       const score = text => {
-        const all = toUnits(text);
         const head = toUnits(text.slice(0, 40));
         const headHit = vowelMatches(head, qUnits);
-        const headSame = vowelMatches(head, qPlain);   // same letters, any vowels
-        const anyHit = headHit || vowelMatches(all, qUnits);
-        if (headHit) return 4;                          // headword has the typed vowels
+        const headSame = vowelMatches(head, qPlain);   // same letters, other vowels
+        const anyHit = headHit || vowelMatches(toUnits(text), qUnits);
+        if (headHit) return 4;
         if (anyHit) return headSame ? 2 : 3;
-        return headSame ? 0 : 1;                        // headword is the same letters with other vowels
+        return headSame ? 0 : 1;
       };
-      // Arabic dictionaries first, the English one (Lane) last; vowel match decides inside each group.
-      const isEn = x => x.dict.includes("لين");
-      return meanings.map((x, i) => ({ x, i, en: isEn(x), sc: score(x.text) }))
-        .sort((a, b) => (a.en - b.en) || (b.sc - a.sc) || (a.i - b.i)).map(o => o.x);
+      const scored = meanings.map((x, i) => ({ x, i, en: isEn(x), sc: score(x.text) }))
+        .sort((a, b) => (a.en - b.en) || (b.sc - a.sc) || (a.i - b.i));
+      const all = scored.map(o => o.x);
+      const kept = scored.filter(o => o.sc >= 3 || (o.sc === 2 && !o.en)).map(o => o.x);
+      if (!kept.length) return { list: all, all, filtered: false };
+      return { list: kept, all, filtered: kept.length < all.length };
     }
 
     async function searchFullSqlDb(queryWord) {
@@ -1608,8 +1614,9 @@
         }
         return out;
       }));
-      const meanings = rankByVowels(perDict.flat(), currentRawQuery);
-      return meanings.length ? { root: shownRoots[0] || "", roots: shownRoots, form: found.form, meanings } : null;
+      const ranked = rankByVowels(perDict.flat(), currentRawQuery);
+      const meanings = ranked.list;
+      return meanings.length ? { root: shownRoots[0] || "", roots: shownRoots, form: found.form, meanings, allMeanings: ranked.all, vowelFiltered: ranked.filtered } : null;
     }
 
     function showStats() {
@@ -1831,7 +1838,7 @@
       }
 
       const entry = res.entry;
-      const allMeanings = entry.meanings || [];
+      const allMeanings = (entry.vowelFiltered && res.showAll ? entry.allMeanings : entry.meanings) || [];
       const uniqueDicts = [...new Set(allMeanings.map(m => m.dict))];
       const filtered = activeDictFilter === "الكل"
         ? allMeanings
@@ -1864,6 +1871,11 @@
             <div class="morph-item"><strong>طريقة المطابقة:</strong> ${escapeHtml(res.matchType)}</div>
             <div class="morph-item"><strong>الوزن الصرفي:</strong> ${escapeHtml(res.weight)}</div>
           </div>
+
+          ${entry.vowelFiltered ? `<div class="morph-box" style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="morph-item">${res.showAll ? "تُعرض كل المعاني بغض النظر عن التشكيل." : "عُرضت المعاني المطابقة لتشكيلك فقط."}</div>
+            <button id="vowelToggleBtn" type="button" class="btn-outline">${res.showAll ? "عرض المطابق للتشكيل فقط" : "عرض كل المعاني"}</button>
+          </div>` : ""}
 
           ${entry.origin ? `<div class="origin-box">
             <div class="origin-title">الأصل الدلالي الجامع للجذر</div>
@@ -1900,6 +1912,8 @@
       `;
 
       // Bind dynamic listeners
+      const vt = document.getElementById("vowelToggleBtn");
+      if (vt) vt.addEventListener("click", () => { res.showAll = !res.showAll; renderResult(res); });
       document.getElementById("favToggleBtn").addEventListener("click", () => {
         toggleFavorite(res.entryKey);
         renderResult(res);
@@ -2039,7 +2053,8 @@
         currentResult.stripped = hit.root || hit.form;
         currentResult.matchType = "من قاعدة المعاجم الكاملة";
         currentResult.weight = guessWeight(currentResult.query, currentResult.stripped);
-        currentResult.entry = { root: hit.roots.length ? hit.roots.map(r => r.split("").join(" ")).join(" / ") : "غير محدد", origin: "", meanings: hit.meanings };
+        currentResult.entry = { root: hit.roots.length ? hit.roots.map(r => r.split("").join(" ")).join(" / ") : "غير محدد", origin: "", meanings: hit.meanings, allMeanings: hit.allMeanings, vowelFiltered: hit.vowelFiltered };
+        currentResult.showAll = false;
       }
       renderResult(currentResult);
 
