@@ -1535,33 +1535,50 @@
       }
       return false;
     }
-    // Returns { list, all, filtered }. With harakat typed, only meanings whose vowels agree are kept
-    // (Arabic root-wide entries are kept when the vowelled form occurs in them; Lane's separate
-    // headwords must match exactly). Arabic dictionaries come first, Lane (English) last.
+    // With harakat typed, the root-wide Arabic entries (Lisan, Maqayis, Sihah, Mufradat) are cut down to the
+    // passages that actually contain the word with those vowels, since they are filed by root, not by word.
+    function excerptsFor(text, qUnits) {
+      const segs = text.split(/\n+|(?<=[.؟!])\s+/).map(t => t.trim()).filter(Boolean);
+      const hits = [];
+      segs.forEach((sg, i) => { if (vowelMatches(toUnits(sg), qUnits)) hits.push(i); });
+      if (!hits.length) return "";
+      const clip = t => (t.length > 420 ? t.slice(0, 420) + "…" : t);
+      return hits.slice(0, 4).map(i => clip(segs[i])).join("\n— ");
+    }
+
+    // Returns { list, all, filtered }. With harakat typed only the meanings whose vowels agree are kept.
+    // Arabic dictionaries come first; Lane (English) is left out of the default view when Arabic matches exist.
     function rankByVowels(meanings, raw) {
       const isEn = x => x.dict.includes("لين");
       const qUnits = toUnits(raw.trim().split(/\s+/)[0] || "").filter(u => u.letter || u.m.size);
-      const byLang = arr => arr.map((o, i) => ({ o, i })).sort((a, b) => (isEn(a.o.x || a.o) - isEn(b.o.x || b.o)) || (a.i - b.i)).map(z => z.o);
+      // Sukun is often left out of the texts, and the vowel of the last letter is only case ending: ignore both.
+      qUnits.forEach(u => u.m.delete("\u0652"));
+      const lastLetter = [...qUnits].reverse().find(u => u.letter);
+      if (lastLetter) for (const v of [...lastLetter.m]) if (v !== "\u0651") lastLetter.m.delete(v);
       if (!qUnits.some(u => u.m.size)) {
-        const all = byLang(meanings);
+        const all = meanings.map((x, i) => ({ x, i, en: isEn(x) })).sort((a, b) => (a.en - b.en) || (a.i - b.i)).map(o => o.x);
         return { list: all, all, filtered: false };
       }
       const qPlain = qUnits.map(u => ({ n: u.n, m: new Set(), letter: u.letter }));
-      const score = text => {
-        const head = toUnits(text.slice(0, 40));
-        const headHit = vowelMatches(head, qUnits);
-        const headSame = vowelMatches(head, qPlain);   // same letters, other vowels
-        const anyHit = headHit || vowelMatches(toUnits(text), qUnits);
-        if (headHit) return 4;
-        if (anyHit) return headSame ? 2 : 3;
-        return headSame ? 0 : 1;
-      };
-      const scored = meanings.map((x, i) => ({ x, i, en: isEn(x), sc: score(x.text) }))
-        .sort((a, b) => (a.en - b.en) || (b.sc - a.sc) || (a.i - b.i));
-      const all = scored.map(o => o.x);
-      const kept = scored.filter(o => o.sc >= 3 || (o.sc === 2 && !o.en)).map(o => o.x);
-      if (!kept.length) return { list: all, all, filtered: false };
-      return { list: kept, all, filtered: kept.length < all.length };
+      const arabic = [], english = [], rest = [];
+      meanings.forEach((x, i) => {
+        if (isEn(x)) {
+          const head = toUnits(x.text.slice(0, 40));
+          const exact = vowelMatches(head, qUnits);
+          const conflict = !exact && vowelMatches(head, qPlain);
+          const body = !conflict && vowelMatches(toUnits(x.text), qUnits);
+          if (exact) english.push({ x, sc: 4, i }); else if (body) english.push({ x, sc: 3, i }); else rest.push(x);
+        } else {
+          const ex = excerptsFor(x.text, qUnits);
+          if (ex) arabic.push({ x: Object.assign({}, x, { text: ex, excerpt: true }), i });
+          else rest.push(x);
+        }
+      });
+      english.sort((a, b) => (b.sc - a.sc) || (a.i - b.i));
+      const ar = arabic.map(o => o.x), en = english.map(o => o.x);
+      const all = [...ar, ...en, ...rest];
+      if (!ar.length && !en.length) return { list: all, all, filtered: false };
+      return { list: ar.length ? ar : en, all, filtered: true };
     }
 
     async function searchFullSqlDb(queryWord) {
@@ -1578,6 +1595,12 @@
       }
       const terms = [...new Set([normalizeStrict(queryWord), found.form, found.root, ...hollow].filter(Boolean))];
       await loadLetters(terms);
+      // The same root can be filed under its doubled spelling too (بر -> برر in Lisan and al-Sihah).
+      if (found.root) {
+        const alt = rootSpellings(found.root).filter(r => r !== found.root && !terms.includes(r));
+        await loadLetters(alt);
+        for (const r of alt) if (r.length === found.root.length + 1 && r[0] === found.root[0] && isKnownRoot(r) && r[r.length - 1] === r[r.length - 2]) terms.push(r);
+      }
       const shownRoots = hollow.length ? hollow : [found.root].filter(Boolean);
       if (found.root.length === 3 && found.root[2] === "ا") {
         const options = ["و", "ي"].map(c => found.root.slice(0, 2) + c);
